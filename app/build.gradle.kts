@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
-    // alias(libs.plugins.google.services) // Temporarily commented until google-services.json is added
+    alias(libs.plugins.google.services) // Temporarily commented until google-services.json is added
     alias(libs.plugins.ksp)
 }
 

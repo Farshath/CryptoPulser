@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.farshath.cryptopulse" />
+                  <option name="mobileSdkAppId" value="1:747177570940:android:a6967e6cdc4240573bcff9" />
+                  <option name="projectId" value="fintech-ai-bba52" />
+                  <option name="projectNumber" value="747177570940" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

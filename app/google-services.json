@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "747177570940",
+    "project_id": "fintech-ai-bba52",
+    "storage_bucket": "fintech-ai-bba52.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:747177570940:android:a6967e6cdc4240573bcff9",
+        "android_client_info": {
+          "package_name": "com.farshath.cryptopulse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDre7fAT6ocxluMPRduS5h2sYGtVdFV8HQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

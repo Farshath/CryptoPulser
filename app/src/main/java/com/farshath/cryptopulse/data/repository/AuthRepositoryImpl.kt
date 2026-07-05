@@ -8,15 +8,19 @@ import com.google.firebase.auth.UserProfileChangeRequest
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
-    private val firebaseAuth: FirebaseAuth
+    private val firebaseAuth: FirebaseAuth?
 ) : AuthRepository {
 
     override fun login(email: String, pass: String): Flow<Resource<Boolean>> = callbackFlow {
         trySend(Resource.Loading())
+        if (firebaseAuth == null) {
+            trySend(Resource.Error("Firebase not initialized. Add google-services.json"))
+            close()
+            return@callbackFlow
+        }
         firebaseAuth.signInWithEmailAndPassword(email, pass)
             .addOnSuccessListener {
                 trySend(Resource.Success(true))
@@ -29,6 +33,11 @@ class AuthRepositoryImpl @Inject constructor(
 
     override fun register(name: String, email: String, pass: String): Flow<Resource<Boolean>> = callbackFlow {
         trySend(Resource.Loading())
+        if (firebaseAuth == null) {
+            trySend(Resource.Error("Firebase not initialized. Add google-services.json"))
+            close()
+            return@callbackFlow
+        }
         firebaseAuth.createUserWithEmailAndPassword(email, pass)
             .addOnSuccessListener { result ->
                 val profileUpdates = UserProfileChangeRequest.Builder()
@@ -47,6 +56,11 @@ class AuthRepositoryImpl @Inject constructor(
 
     override fun forgotPassword(email: String): Flow<Resource<Boolean>> = callbackFlow {
         trySend(Resource.Loading())
+        if (firebaseAuth == null) {
+            trySend(Resource.Error("Firebase not initialized. Add google-services.json"))
+            close()
+            return@callbackFlow
+        }
         firebaseAuth.sendPasswordResetEmail(email)
             .addOnSuccessListener {
                 trySend(Resource.Success(true))
@@ -58,11 +72,11 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override fun logout() {
-        firebaseAuth.signOut()
+        firebaseAuth?.signOut()
     }
 
     override fun getCurrentUser(): User? {
-        return firebaseAuth.currentUser?.let {
+        return firebaseAuth?.currentUser?.let {
             User(
                 uid = it.uid,
                 name = it.displayName ?: "",
@@ -72,6 +86,6 @@ class AuthRepositoryImpl @Inject constructor(
     }
 
     override fun isUserLoggedIn(): Boolean {
-        return firebaseAuth.currentUser != null
+        return firebaseAuth?.currentUser != null
     }
 }
