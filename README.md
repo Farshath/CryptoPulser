@@ -1,8 +1,8 @@
-# 🚀 CryptoPlus
+# 🚀 CryptoPulser
 
 > A modern Android cryptocurrency tracking application built with **Kotlin**, **Jetpack Compose**, **Material Design 3**, and the **CoinGecko API**.
 
-CryptoPlus enables users to monitor live cryptocurrency prices, explore market trends, view detailed coin information, manage a personalized watchlist, and stay updated with the latest crypto market news through a clean, responsive, and intuitive interface.
+CryptoPulser enables users to monitor live cryptocurrency prices, explore market trends, view detailed coin information, manage a personalized watchlist, and stay updated with the latest crypto market news through a clean, responsive, and intuitive interface.
 
 ---
 
